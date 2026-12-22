@@ -252,7 +252,11 @@ function calcPrazo(p){
 }
 
 /* ---------- busca no DJEN ---------- */
-function limpa(h){ const div=document.createElement('div'); div.innerHTML=(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n'); return div.textContent.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim(); }
+function limpa(h){
+  const ta = document.createElement('textarea');
+  ta.innerHTML = (h||'').replace(/<(br|\/p|\/div|\/tr|\/li|\/h\d|\/table)[^>]*>/gi,'\n').replace(/<[^>]+>/g,' ');
+  return ta.value.replace(/[ \t\u00a0]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{2,}/g,'\n').trim();
+}
 async function buscarOab(o){
   const fim = new Date(), ini = addDia(fim, -DIAS), out = [];
   for (let pagina = 1; pagina <= 10; pagina++){
@@ -290,8 +294,8 @@ async function atualizar(silencioso){
   buscando = false;
   const primeiraVez = antes.size === 0;
   if (primeiraVez) store.set('lidas', [...(lidas = new Set(Object.keys(pubs)))]); // na 1ª busca nada aparece como "novo"
-  setStatus(erros.length ? `Falha em ${erros.join('; ')}` : `Atualizado agora · ${novas.length} nova(s)`, false);
   render();
+  setStatus(erros.length ? `Falha em ${erros.join('; ')}` : `${textoUltima()} · ${novas.length} nova(s)`, false);
   if (novas.length && !primeiraVez) notificar(novas);
 }
 function setStatus(t, spin){
@@ -335,6 +339,7 @@ function render(){
     ? (a,b) => (a.prazo?.fim || '9999') .localeCompare(b.prazo?.fim || '9999')
     : (a,b) => b.data.localeCompare(a.data) || b.id.localeCompare(a.id));
   const lista = document.getElementById('lista');
+  if (!buscando) setStatus(textoUltima(), false);
   if (!oabs.length){ lista.innerHTML = `<div class="empty"><p><b>Cadastre sua OAB para começar.</b></p><p>O Radar consulta o DJEN e mostra suas intimações com o prazo provável.</p><button class="btn gold" onclick="abrirConfig()">Cadastrar OAB</button></div>`; return; }
   if (!vis.length){ lista.innerHTML = `<div class="empty">${Object.keys(pubs).length ? 'Nada neste filtro.' : 'Nenhuma publicação encontrada nos últimos 30 dias.'}</div>`; return; }
   lista.innerHTML = vis.map(p => {
@@ -357,7 +362,6 @@ function render(){
         ${p.link ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Abrir no tribunal</a>` : ''}
       </div></article>`;
   }).join('');
-  setStatus(textoUltima(), false);
 }
 document.getElementById('lista').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
