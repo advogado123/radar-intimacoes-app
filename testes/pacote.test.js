@@ -40,3 +40,8 @@ test('nenhuma dependência externa além do DJEN (privacidade e uso sem internet
     assert.deepEqual(urls, [], f);
   }
 });
+
+test('elementos escondidos continuam escondidos mesmo com display definido no CSS', () => {
+  const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+  assert.match(html, /\[hidden\]\{display:none!important\}/);
+});
