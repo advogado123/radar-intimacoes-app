@@ -39,3 +39,5 @@ O DJEN só responde a conexões do Brasil, então o app precisa ser usado a part
 - Todo fim de ano: acrescentar o provimento do TJSP do ano seguinte em `prazos.js` (`TJSP` e `TJSP_ANOS`) e mudar a versão do cache em `sw.js`.
 
 Projeto independente de Glauko Marques Gomes · Legal Tech.
+
+Contato para dúvidas, sugestões ou erros: glauko.advogado@hotmail.com
