@@ -207,3 +207,12 @@ test('migra os dados da versão anterior sem notificar tudo de novo', async () =
   assert.deepEqual([...t.w.radar.estado().pubs['1'].oabs], ['SP 444917']);
   assert.equal(t.notificacoes.length, 1); // só a publicação 2 é nova
 });
+
+test('busca que falha não conta como feita nem diz que não há publicações', async () => {
+  const t = await abrir({ djen: () => { throw new TypeError('Failed to fetch'); } });
+  await cadastrar(t, '444917');
+  await espera(t.w, 300);
+  assert.equal(t.w.localStorage.getItem('radar.ultima'), null);
+  assert.match(t.d.getElementById('lista').textContent, /Ainda não foi possível buscar/);
+  assert.match(t.d.getElementById('erro').textContent, /VPN/);
+});

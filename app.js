@@ -100,7 +100,7 @@ async function pagina(params) {
     try {
       r = await fetch(API + '?' + new URLSearchParams(params), { headers: { Accept: 'application/json' }, signal: ctl.signal, cache: 'no-store' });
     } catch (e) {
-      ultimo = new ErroDjen(e.name === 'AbortError' ? 'o DJEN demorou demais para responder' : 'não foi possível falar com o DJEN. Confira a internet');
+      ultimo = new ErroDjen(e.name === 'AbortError' ? 'o DJEN demorou demais para responder' : 'não foi possível falar com o DJEN. Confira a internet. Fora do Brasil ou com VPN ligada, o DJEN não responde');
       continue;
     } finally { clearTimeout(relogio); }
     if (r.status === 429 || r.status >= 500) { ultimo = new ErroDjen(`o DJEN está instável (código ${r.status})`); ultimo.status = r.status; continue; }
@@ -151,8 +151,9 @@ async function buscarOab(o) {
 async function atualizar(silencioso) {
   if (buscando) return;
   if (!oabs.length) { if (!silencioso) abrirConfig(); return; }
-  buscando = true; setStatus('Buscando no DJEN…', true);
+  buscando = true; render(); setStatus('Buscando no DJEN…', true);
   const novas = [], erros = [];
+  let algumaOk = false;
   try {
     const antes = new Set(Object.keys(pubs));
     for (const o of oabs) {
@@ -167,11 +168,12 @@ async function atualizar(silencioso) {
           if (!antes.has(p.id)) { antes.add(p.id); if (primeira) lidas.add(p.id); else novas.push(p); }
         }
         if (primeira) sincronizadas.add(k);
+        algumaOk = true;
       } catch (e) { erros.push(`OAB/${o.uf} ${o.numero}: ${e.message}`); }
     }
     podar();
     await salvar();
-    store.set('ultima', new Date().toISOString());
+    if (algumaOk) store.set('ultima', new Date().toISOString());
     ultimoErro = erros.join(' · ');
     if (novas.length) notificar(novas);
   } catch (e) {
@@ -179,7 +181,7 @@ async function atualizar(silencioso) {
   } finally {
     buscando = false;
     render();
-    setStatus(`${textoUltima()} · ${novas.length} nova(s)`, false);
+    setStatus(ultimoErro ? textoUltima() : `${textoUltima()} · ${plural(novas.length, 'nova', 'novas')}`, false);
   }
 }
 function podar() {
@@ -267,7 +269,7 @@ function render() {
     return;
   }
   if (!vis.length) {
-    lista.innerHTML = `<div class="empty">${buscando && !todas.length ? 'Buscando suas publicações…' : todas.length ? 'Nada neste filtro.' : 'Nenhuma publicação encontrada nos últimos 30 dias.'}</div>`;
+    lista.innerHTML = `<div class="empty">${buscando && !todas.length ? 'Buscando suas publicações no DJEN…' : todas.length ? 'Nada neste filtro.' : ultimoErro || !store.get('ultima', null) ? 'Ainda não foi possível buscar suas publicações.' : 'Nenhuma publicação encontrada nos últimos 30 dias.'}</div>`;
     return;
   }
   lista.innerHTML = vis.map(cartao).join('');
