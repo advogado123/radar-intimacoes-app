@@ -1,0 +1,14 @@
+{
+  "name": "radar-intimacoes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Radar de Intimações: publicações do DJEN pela OAB, com prazo provável. Aplicativo web instalável (PWA).",
+  "scripts": {
+    "test": "node --test testes/"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^31.3.0"
+  },
+  "license": "MIT"
+}

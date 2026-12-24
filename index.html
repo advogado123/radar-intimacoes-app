@@ -3,15 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radar de Intimações</title>
-<meta name="description" content="Acompanhe as publicações do DJEN pela sua OAB, com prazo provável e notificações.">
+<title>Radar de Intimações · publicações do DJEN pela sua OAB</title>
+<meta name="description" content="Aplicativo gratuito que acompanha as publicações do DJEN pela sua OAB e calcula o prazo provável de cada intimação. Seus dados ficam só no seu aparelho.">
 <meta name="theme-color" content="#0f2341">
+<meta property="og:title" content="Radar de Intimações">
+<meta property="og:description" content="Grátis: suas intimações do DJEN pela OAB, com o prazo provável de cada uma. Instale no celular ou no computador.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
   --navy:#0f2341; --navy-2:#1b355c; --gold:#c9a24a; --gold-soft:#f3ead3;
@@ -34,14 +39,14 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit}
 header.top{background:var(--navy);color:#fff;padding:18px 16px 22px;padding-top:max(18px,env(safe-area-inset-top))}
 .wrap{max-width:920px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:38px;height:38px;border-radius:10px}
-.brand h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:22px;margin:0;letter-spacing:.2px}
-.brand small{display:block;color:#b9c4d6;font-size:12.5px;font-family:Inter,sans-serif;font-weight:400}
+.brand h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:22px;margin:0;letter-spacing:.2px}
+.brand small{display:block;color:#b9c4d6;font-size:12.5px;font-weight:400}
 .top-actions{margin-left:auto;display:flex;gap:8px}
 .icon-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;height:38px;min-width:38px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
 .icon-btn:hover{background:rgba(255,255,255,.16)}
@@ -91,7 +96,7 @@ main{padding:0 16px 40px}
 dialog{border:none;border-radius:18px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(9,15,28,.55)}
 .dlg-h{background:var(--navy);color:#fff;padding:16px 18px}
-.dlg-h h2{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:19px}
+.dlg-h h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:19px}
 .dlg-b{padding:16px 18px}
 .field{display:grid;grid-template-columns:1fr 110px 80px;gap:8px;margin-bottom:8px}
 .field input,.field select{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px;padding:9px 10px;width:100%}
@@ -109,6 +114,20 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40p
   .field input[name=nome]{grid-column:1/-1}
   .top-actions .lbl{display:none}
 }
+
+.notice.erro{background:var(--red-bg);border-color:var(--red);color:var(--red);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.notice.erro span{flex:1;min-width:200px}
+.prazo details{margin-top:2px}
+.prazo details summary{cursor:pointer}
+.prazo details ul{margin:6px 0 0;padding-left:18px}
+.link-btn{background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;padding:0;font:inherit}
+.passos{margin:6px 0 12px;padding-left:20px}
+.passos li{margin:4px 0}
+h4{margin:14px 0 4px;font-size:14.5px}
+.sep{border:none;border-top:1px solid var(--line);margin:16px 0}
+.field.fer{grid-template-columns:150px 1fr}
+.btn:focus-visible,.stat:focus-visible,.icon-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.field.fer{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -118,25 +137,27 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40p
       <img src="icon.svg" alt="">
       <div><h1>Radar de Intimações</h1><small>Publicações do DJEN pela sua OAB</small></div>
       <div class="top-actions">
-        <button class="icon-btn" id="btnAtualizar" title="Buscar agora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span class="lbl">Atualizar</span></button>
-        <button class="icon-btn" id="btnConfig" title="Minhas OABs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">OABs</span></button>
+        <button class="icon-btn" id="btnAtualizar" title="Buscar agora" aria-label="Buscar agora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span class="lbl">Atualizar</span></button>
+        <button class="icon-btn" id="btnConfig" title="Minhas OABs e feriados" aria-label="Minhas OABs e feriados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">OABs</span></button>
       </div>
     </div>
-    <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Pronto</span></div>
+    <div class="status" role="status" aria-live="polite"><span class="dot" id="dot"></span><span id="statusTxt">Carregando…</span></div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="stats" id="stats">
     <button class="stat new" data-f="novas"><b id="sNovas">0</b><span>Novas</span></button>
-    <button class="stat urg" data-f="urgentes"><b id="sUrg">0</b><span>Prazo em até 5 dias úteis</span></button>
-    <button class="stat" data-f="prazo"><b id="sPrazo">0</b><span>Com prazo identificado</span></button>
-    <button class="stat on" data-f="todas"><b id="sTotal">0</b><span>Todas (últimos 30 dias)</span></button>
+    <button class="stat urg" data-f="urgentes"><b id="sUrg">0</b><span>Prazo em até 5 dias</span></button>
+    <button class="stat" data-f="prazo"><b id="sPrazo">0</b><span>Prazos em aberto</span></button>
+    <button class="stat on" data-f="todas"><b id="sTotal">0</b><span>Todas</span></button>
   </section>
 
+  <div id="erro" class="notice erro" hidden><span></span><button class="btn" id="btnTentar">Tentar de novo</button></div>
+
   <div class="toolbar">
-    <input id="busca" type="search" placeholder="Buscar por processo, parte, vara ou palavra…">
-    <select id="ordem">
+    <input id="busca" type="search" placeholder="Buscar por processo, parte, vara ou palavra…" aria-label="Buscar nas publicações">
+    <select id="ordem" aria-label="Ordem">
       <option value="data">Mais recentes</option>
       <option value="prazo">Prazo mais próximo</option>
     </select>
@@ -144,7 +165,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40p
   </div>
 
   <div id="instalar" class="notice" hidden>
-    Instale o Radar no celular ou computador para abrir como aplicativo.
+    Instale o Radar no celular ou no computador para abrir como aplicativo.
     <button class="btn gold" id="btnInstalar" style="margin-left:8px">Instalar</button>
   </div>
   <div id="avisoNotif" class="notice" hidden>
@@ -152,278 +173,66 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40p
     <button class="btn gold" id="btnNotif" style="margin-left:8px">Ativar notificações</button>
   </div>
 
-  <section class="list" id="lista" style="margin-top:12px"></section>
+  <section class="list" id="lista" style="margin-top:12px" aria-live="polite"></section>
 </main>
 
 <footer>
-  O prazo mostrado é uma <b>estimativa</b>: conta dias úteis a partir da publicação (1º dia útil após a disponibilização no DJEN, art. 224 do CPC), desconta feriados nacionais e o recesso de 20/12 a 20/01 (art. 220 do CPC). Feriados locais e suspensões de cada tribunal não entram. Confira sempre no processo.<br><br>
-  Fonte: Diário de Justiça Eletrônico Nacional (DJEN/CNJ), consulta pública. Seus dados ficam só neste aparelho.
+  <p>O prazo mostrado é uma <b>estimativa</b> para ajudar na organização, não substitui a conferência no processo. A publicação conta no 1º dia útil após a disponibilização no DJEN e a contagem começa no dia útil seguinte (CPC, art. 224; Res. CNJ 455/2022). Entram os feriados nacionais, o calendário do TJSP de 2026 e 2027, os feriados da Justiça Federal (Lei 5.010/66), o recesso de 20/12 a 06/01 e a suspensão de prazos até 20/01. Processos criminais e da infância contam em dias corridos. Feriados municipais você cadastra em OABs. Prazos em dobro e suspensões de cada tribunal não entram.</p>
+  <p>Fonte: Diário de Justiça Eletrônico Nacional (DJEN/CNJ), consulta pública. O Radar não é um serviço oficial do CNJ nem de tribunal. O DJEN só responde a conexões do Brasil.</p>
+  <p><b>Privacidade:</b> não há cadastro nem servidor do Radar. Sua OAB e as publicações ficam só neste aparelho, e a consulta vai direto do aparelho para o DJEN.</p>
+  <p><button class="link-btn" id="btnComoInstalar">Como instalar</button> · Versão 1.0 · Gratuito · Projeto independente de Glauko Marques Gomes</p>
 </footer>
 
-<dialog id="dlg">
-  <div class="dlg-h"><h2>OABs monitoradas</h2></div>
+<dialog id="dlg" aria-labelledby="dlgTitulo">
+  <div class="dlg-h"><h2 id="dlgTitulo">OABs monitoradas</h2></div>
   <div class="dlg-b">
     <div class="oab-list" id="oabList"></div>
-    <form id="formOab">
+    <form id="formOab" novalidate>
       <div class="field">
-        <input name="nome" placeholder="Nome do advogado (opcional)">
-        <input name="numero" placeholder="Nº da OAB" inputmode="numeric" required>
-        <select name="uf" required></select>
+        <input name="nome" placeholder="Nome do advogado (opcional)" aria-label="Nome do advogado" maxlength="80">
+        <input name="numero" placeholder="Nº da OAB" inputmode="numeric" aria-label="Número da OAB" maxlength="10">
+        <select name="uf" aria-label="UF da OAB"></select>
       </div>
       <button class="btn primary" type="submit">Adicionar OAB</button>
-      <p class="help" id="oabErro" style="color:var(--red)" hidden></p>
+      <p class="help" id="oabErro" style="color:var(--red)" role="alert" hidden></p>
     </form>
     <label class="inline"><input type="checkbox" id="optAuto" checked> Buscar sozinho a cada 30 minutos enquanto o Radar estiver aberto</label>
-    <p class="help">A consulta é feita direto no DJEN, a partir deste aparelho. Nada é enviado para outro servidor.</p>
+    <hr class="sep">
+    <h4>Feriados da sua comarca</h4>
+    <p class="help">Feriados municipais e suspensões locais não vêm do DJEN. Cadastre aqui e o Radar pula esses dias nas contagens.</p>
+    <div class="oab-list" id="ferList"></div>
+    <form id="formFer" novalidate>
+      <div class="field fer">
+        <input name="data" type="date" aria-label="Data do feriado">
+        <input name="nome" placeholder="Nome (ex.: aniversário da cidade)" aria-label="Nome do feriado" maxlength="60">
+      </div>
+      <button class="btn" type="submit">Adicionar feriado</button>
+      <p class="help" id="ferErro" style="color:var(--red)" role="alert" hidden></p>
+    </form>
+    <p class="help" style="margin-top:14px">A consulta é feita direto no DJEN, a partir deste aparelho. Nada é enviado para outro servidor.</p>
   </div>
   <div class="dlg-f">
-    <button class="btn" id="btnFechar">Fechar</button>
-    <button class="btn gold" id="btnSalvar">Salvar e buscar</button>
+    <button class="btn" id="btnFechar" type="button">Cancelar</button>
+    <button class="btn gold" id="btnSalvar" type="button">Salvar e buscar</button>
   </div>
 </dialog>
 
-<script>
-"use strict";
-const API = 'https://comunicaapi.pje.jus.br/api/v1/comunicacao';
-const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
-const DIAS = 30;
+<dialog id="dlgInstalar" aria-labelledby="dlgInstTitulo">
+  <div class="dlg-h"><h2 id="dlgInstTitulo">Como instalar o Radar</h2></div>
+  <div class="dlg-b">
+    <h4>Android (Chrome)</h4>
+    <ol class="passos"><li>Abra o Radar no Chrome.</li><li>Toque no menu <b>⋮</b> e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol>
+    <h4>iPhone e iPad (Safari)</h4>
+    <ol class="passos"><li>Abra o Radar no Safari.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.</li><li>Para receber avisos, abra o Radar pelo ícone e toque em <b>Ativar notificações</b> (iOS 16.4 ou mais novo).</li></ol>
+    <h4>Windows, Mac e Linux (Chrome ou Edge)</h4>
+    <ol class="passos"><li>Clique no ícone de instalar na barra de endereço, ou no menu do navegador em <b>Instalar Radar de Intimações</b>.</li><li>O Radar abre numa janela própria e ganha atalho no menu Iniciar ou no Dock.</li></ol>
+    <p class="help">É grátis e não pede cadastro. As notificações chegam enquanto o Radar está aberto ou quando você volta a ele.</p>
+  </div>
+  <div class="dlg-f"><button class="btn gold" id="btnFecharInstalar" type="button">Entendi</button></div>
+</dialog>
 
-/* ---------- armazenamento local (com proteção) ---------- */
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem('radar.'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem('radar.'+k, JSON.stringify(v)); }catch(e){} }
-};
-let oabs = store.get('oabs', []);
-let pubs = store.get('pubs', {});      // id -> publicação
-let lidas = new Set(store.get('lidas', []));
-let filtro = 'todas';
-
-/* ---------- datas e prazos ---------- */
-const pad = n => String(n).padStart(2,'0');
-const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
-const br = s => { const [y,m,d] = s.split('-'); return `${d}/${m}/${y}`; };
-const addDia = (d, n=1) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
-
-function pascoa(y){ // algoritmo de Meeus
-  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
-  h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
-  mes=Math.floor((h+l-7*m+114)/31),dia=((h+l-7*m+114)%31)+1; return new Date(y,mes-1,dia);
-}
-const cacheFeriados = {};
-function feriados(y){
-  if (cacheFeriados[y]) return cacheFeriados[y];
-  const p = pascoa(y), s = new Set(
-    ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-08','12-25'].map(md => `${y}-${md}`));
-  [-48,-47,-3,-2,60].forEach(n => s.add(iso(addDia(p,n)))); // carnaval, quarta/quinta/sexta santa, Corpus Christi
-  return cacheFeriados[y] = s;
-}
-function recesso(d){ const m=d.getMonth()+1, dd=d.getDate(); return (m===12 && dd>=20) || (m===1 && dd<=20); }
-function util(d){ const w=d.getDay(); return w!==0 && w!==6 && !feriados(d.getFullYear()).has(iso(d)); }
-function contavel(d){ return util(d) && !recesso(d); }
-function proxUtil(d){ let x=addDia(d); while(!util(x)) x=addDia(x); return x; }
-
-const EXT = {um:1,uma:1,dois:2,duas:2,'três':3,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,
-  treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60};
-function extraiDias(txt, tipo, orgao, classe){
-  const t = (txt||'').toLowerCase();
-  let m = t.match(/(\d{1,3})\s*\(\s*[a-zçãéêíóôú\s]+\)\s*dias/) ||
-          t.match(/prazo\s+(?:legal\s+|comum\s+|sucessivo\s+|improrrog[aá]vel\s+)?de\s+(\d{1,3})\s*(?:\([^)]*\))?\s*dias/) ||
-          t.match(/(?:em|no prazo de|dentro de)\s+(\d{1,3})\s+dias/);
-  if (m) return { dias:+m[1], fonte:`texto da publicação ("${m[0].trim()}")` };
-  m = t.match(/prazo\s+de\s+([a-zçãéêíóôú]+)\s+dias/) || t.match(/em\s+([a-zçãéêíóôú]+)\s+dias/);
-  if (m && EXT[m[1]]) return { dias:EXT[m[1]], fonte:`texto da publicação ("${m[0].trim()}")` };
-  const jec = /juizado/i.test((orgao||'')+' '+(classe||''));
-  if (/senten/i.test(tipo||'') || /julgo\s+(?:procedente|improcedente|parcialmente)/i.test(t))
-    return jec ? { dias:10, fonte:'regra geral: recurso inominado no Juizado (10 dias)' }
-               : { dias:15, fonte:'regra geral: apelação/recurso contra sentença (15 dias úteis)' };
-  return null;
-}
-function calcPrazo(p){
-  const r = extraiDias(p.texto, p.tipoDocumento, p.orgao, p.classe);
-  if (!r) return null;
-  const publicacao = proxUtil(parse(p.data));          // art. 224 §2º CPC
-  let d = publicacao, n = 0;
-  while (n < r.dias){ d = addDia(d); if (contavel(d)) n++; }   // início no 1º dia útil seguinte (art. 224 §3º)
-  const hoje = new Date(); hoje.setHours(0,0,0,0);
-  let restam = 0, x = new Date(hoje);
-  if (d >= hoje){ while (x < d){ x = addDia(x); if (contavel(x)) restam++; } } else restam = -1;
-  return { ...r, publicacao: iso(publicacao), fim: iso(d), restam };
-}
-
-/* ---------- busca no DJEN ---------- */
-function limpa(h){
-  const ta = document.createElement('textarea');
-  ta.innerHTML = (h||'').replace(/<(br|\/p|\/div|\/tr|\/li|\/h\d|\/table)[^>]*>/gi,'\n').replace(/<[^>]+>/g,' ');
-  return ta.value.replace(/[ \t\u00a0]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{2,}/g,'\n').trim();
-}
-async function buscarOab(o){
-  const fim = new Date(), ini = addDia(fim, -DIAS), out = [];
-  for (let pagina = 1; pagina <= 10; pagina++){
-    const url = `${API}?numeroOab=${encodeURIComponent(o.numero)}&ufOab=${o.uf}&dataDisponibilizacaoInicio=${iso(ini)}&dataDisponibilizacaoFim=${iso(fim)}&pagina=${pagina}&itensPorPagina=100`;
-    const r = await fetch(url, { headers:{ Accept:'application/json' } });
-    if (!r.ok) throw new Error(`DJEN respondeu ${r.status}`);
-    const j = await r.json(), itens = j.items || [];
-    for (const i of itens) out.push({
-      id: String(i.id), oab: `${o.uf} ${o.numero}`, advogado: o.nome || '',
-      data: i.data_disponibilizacao, tribunal: i.siglaTribunal,
-      processo: i.numeroprocessocommascara || i.numero_processo,
-      tipoComunicacao: i.tipoComunicacao, tipoDocumento: i.tipoDocumento,
-      orgao: i.nomeOrgao, classe: i.nomeClasse, link: i.link,
-      partes: (i.destinatarios||[]).map(d => d.nome).filter(Boolean).slice(0,4),
-      texto: limpa(i.texto).slice(0, 6000)
-    });
-    if (itens.length < 100) break;
-  }
-  return out;
-}
-let buscando = false;
-async function atualizar(silencioso){
-  if (buscando) return;
-  if (!oabs.length){ if (!silencioso) abrirConfig(); return; }
-  buscando = true; setStatus('Buscando no DJEN…', true);
-  const antes = new Set(Object.keys(pubs)); let novas = [], erros = [];
-  for (const o of oabs){
-    try{ for (const p of await buscarOab(o)){ if (!antes.has(p.id)) novas.push(p); pubs[p.id] = { ...(pubs[p.id]||{}), ...p, vistaEm: pubs[p.id]?.vistaEm || new Date().toISOString() }; } }
-    catch(e){ erros.push(`${o.uf} ${o.numero}: ${e.message}`); }
-  }
-  // mantém só os últimos 60 dias no aparelho
-  const corte = iso(addDia(new Date(), -60));
-  for (const id in pubs) if (pubs[id].data < corte) delete pubs[id];
-  store.set('pubs', pubs); store.set('ultima', new Date().toISOString());
-  buscando = false;
-  const primeiraVez = antes.size === 0;
-  if (primeiraVez) store.set('lidas', [...(lidas = new Set(Object.keys(pubs)))]); // na 1ª busca nada aparece como "novo"
-  render();
-  setStatus(erros.length ? `Falha em ${erros.join('; ')}` : `${textoUltima()} · ${novas.length} nova(s)`, false);
-  if (novas.length && !primeiraVez) notificar(novas);
-}
-function setStatus(t, spin){
-  document.getElementById('statusTxt').textContent = t;
-  document.getElementById('dot').classList.toggle('spin', !!spin);
-}
-function textoUltima(){
-  const u = store.get('ultima', null);
-  if (!u) return oabs.length ? 'Ainda não buscou' : 'Cadastre sua OAB para começar';
-  const d = new Date(u); return `Última busca: ${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
-}
-
-/* ---------- notificações ---------- */
-async function notificar(novas){
-  if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  const titulo = novas.length === 1 ? 'Nova publicação no DJEN' : `${novas.length} novas publicações no DJEN`;
-  const corpo = novas.slice(0,3).map(p => `${p.tipoDocumento||p.tipoComunicacao} · ${p.processo}`).join('\n');
-  try{
-    const reg = await navigator.serviceWorker?.getRegistration();
-    if (reg) reg.showNotification(titulo, { body: corpo, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'radar-novas' });
-    else new Notification(titulo, { body: corpo, icon: 'icon-192.png' });
-  }catch(e){}
-}
-
-/* ---------- interface ---------- */
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function classePrazo(pr){ if (!pr) return 'indef'; if (pr.restam < 0) return 'vencido'; if (pr.restam <= 2) return 'urgente'; if (pr.restam <= 5) return 'atencao'; return 'ok'; }
-function render(){
-  const termo = document.getElementById('busca').value.trim().toLowerCase();
-  const ordem = document.getElementById('ordem').value;
-  const todas = Object.values(pubs).map(p => ({ ...p, prazo: calcPrazo(p), nova: !lidas.has(p.id) }));
-  const urg = todas.filter(p => p.prazo && p.prazo.restam >= 0 && p.prazo.restam <= 5);
-  document.getElementById('sNovas').textContent = todas.filter(p => p.nova).length;
-  document.getElementById('sUrg').textContent = urg.length;
-  document.getElementById('sPrazo').textContent = todas.filter(p => p.prazo).length;
-  document.getElementById('sTotal').textContent = todas.length;
-  document.querySelectorAll('.stat').forEach(b => b.classList.toggle('on', b.dataset.f === filtro));
-  let vis = todas.filter(p => filtro === 'novas' ? p.nova : filtro === 'urgentes' ? urg.includes(p) : filtro === 'prazo' ? !!p.prazo : true);
-  if (termo) vis = vis.filter(p => [p.processo,p.orgao,p.tipoDocumento,p.texto,p.tribunal,(p.partes||[]).join(' ')].join(' ').toLowerCase().includes(termo));
-  vis.sort(ordem === 'prazo'
-    ? (a,b) => (a.prazo?.fim || '9999') .localeCompare(b.prazo?.fim || '9999')
-    : (a,b) => b.data.localeCompare(a.data) || b.id.localeCompare(a.id));
-  const lista = document.getElementById('lista');
-  if (!buscando) setStatus(textoUltima(), false);
-  if (!oabs.length){ lista.innerHTML = `<div class="empty"><p><b>Cadastre sua OAB para começar.</b></p><p>O Radar consulta o DJEN e mostra suas intimações com o prazo provável.</p><button class="btn gold" onclick="abrirConfig()">Cadastrar OAB</button></div>`; return; }
-  if (!vis.length){ lista.innerHTML = `<div class="empty">${Object.keys(pubs).length ? 'Nada neste filtro.' : 'Nenhuma publicação encontrada nos últimos 30 dias.'}</div>`; return; }
-  lista.innerHTML = vis.map(p => {
-    const pr = p.prazo, cls = classePrazo(pr);
-    const prazoHtml = pr
-      ? `<div class="prazo ${cls}"><strong>${pr.restam < 0 ? 'Prazo provável vencido' : pr.restam === 0 ? 'Prazo provável vence hoje' : `Faltam ${pr.restam} dia(s) útil(eis)`}</strong>
-           <span>Fim provável: ${br(pr.fim)} · ${pr.dias} dias</span>
-           <span class="why">Publicação: ${br(pr.publicacao)} · Base: ${esc(pr.fonte)}</span></div>`
-      : `<div class="prazo indef">Prazo não identificado no texto · leia a publicação</div>`;
-    return `<article class="card ${p.nova ? 'unread' : ''}" data-id="${esc(p.id)}">
-      <div class="row1"><h3>${esc(p.tipoDocumento || p.tipoComunicacao || 'Publicação')}</h3>${p.nova ? '<span class="chip novo">Nova</span>' : ''}</div>
-      <div class="meta"><span class="proc">${esc(p.processo)}</span> · ${esc(p.tribunal)} · ${esc(p.orgao)}</div>
-      <div class="chips"><span class="chip">Disponibilizada em ${br(p.data)}</span><span class="chip">OAB ${esc(p.oab)}</span>${p.classe ? `<span class="chip">${esc(p.classe)}</span>` : ''}</div>
-      ${prazoHtml}
-      <div class="texto">${esc(p.texto)}</div>
-      <div class="actions">
-        <button class="btn" data-act="ler">Ler tudo</button>
-        ${p.nova ? '<button class="btn" data-act="lida">Marcar como lida</button>' : ''}
-        <button class="btn" data-act="copiar">Copiar nº do processo</button>
-        ${p.link ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Abrir no tribunal</a>` : ''}
-      </div></article>`;
-  }).join('');
-}
-document.getElementById('lista').addEventListener('click', e => {
-  const b = e.target.closest('button[data-act]'); if (!b) return;
-  const card = b.closest('.card'), id = card.dataset.id;
-  if (b.dataset.act === 'ler'){ const t = card.querySelector('.texto'); t.classList.toggle('open'); b.textContent = t.classList.contains('open') ? 'Recolher' : 'Ler tudo'; lidas.add(id); store.set('lidas',[...lidas]); card.classList.remove('unread'); }
-  if (b.dataset.act === 'lida'){ lidas.add(id); store.set('lidas',[...lidas]); render(); }
-  if (b.dataset.act === 'copiar'){ navigator.clipboard?.writeText(pubs[id].processo); b.textContent = 'Copiado'; setTimeout(()=>b.textContent='Copiar nº do processo',1500); }
-});
-document.getElementById('stats').addEventListener('click', e => { const b = e.target.closest('.stat'); if (b){ filtro = b.dataset.f; render(); } });
-document.getElementById('busca').addEventListener('input', render);
-document.getElementById('ordem').addEventListener('change', render);
-document.getElementById('btnLidas').addEventListener('click', () => { Object.keys(pubs).forEach(id => lidas.add(id)); store.set('lidas',[...lidas]); render(); });
-document.getElementById('btnAtualizar').addEventListener('click', () => atualizar(false));
-
-/* ---------- configuração de OABs ---------- */
-const dlg = document.getElementById('dlg');
-const sel = document.querySelector('#formOab select');
-sel.innerHTML = UFS.map(u => `<option ${u==='SP'?'selected':''}>${u}</option>`).join('');
-document.getElementById('optAuto').checked = store.get('auto', true);
-function desenharOabs(){
-  document.getElementById('oabList').innerHTML = oabs.length
-    ? oabs.map((o,i) => `<div class="oab-item"><span><b>OAB/${o.uf} ${esc(o.numero)}</b>${o.nome ? ' · '+esc(o.nome) : ''}</span><button data-i="${i}">Remover</button></div>`).join('')
-    : '<p class="help">Nenhuma OAB cadastrada ainda.</p>';
-}
-function abrirConfig(){ desenharOabs(); dlg.showModal(); }
-window.abrirConfig = abrirConfig;
-document.getElementById('btnConfig').addEventListener('click', abrirConfig);
-document.getElementById('oabList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b){ oabs.splice(+b.dataset.i,1); desenharOabs(); } });
-document.getElementById('formOab').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.target, numero = f.numero.value.replace(/\D/g,''), uf = f.uf.value, erro = document.getElementById('oabErro');
-  if (!numero || numero.length > 7){ erro.textContent = 'Digite só os números da OAB (até 7 dígitos).'; erro.hidden = false; return; }
-  if (oabs.some(o => o.numero === numero && o.uf === uf)){ erro.textContent = 'Essa OAB já está na lista.'; erro.hidden = false; return; }
-  erro.hidden = true; oabs.push({ nome: f.nome.value.trim(), numero, uf }); f.reset(); sel.value = uf; desenharOabs();
-});
-document.querySelector('#formOab input[name=numero]').addEventListener('input', () => document.getElementById('oabErro').hidden = true);
-document.getElementById('btnFechar').addEventListener('click', () => dlg.close());
-document.getElementById('btnSalvar').addEventListener('click', () => {
-  const f = document.getElementById('formOab');
-  if (f.numero.value.trim()) f.requestSubmit();
-  store.set('oabs', oabs); store.set('auto', document.getElementById('optAuto').checked);
-  const nums = new Set(oabs.map(o => `${o.uf} ${o.numero}`));
-  for (const id in pubs) if (!nums.has(pubs[id].oab)) delete pubs[id];
-  store.set('pubs', pubs); dlg.close(); render(); atualizar(false); pedirNotif();
-});
-
-/* ---------- instalação e notificações ---------- */
-let promptInstalar = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalar = e; document.getElementById('instalar').hidden = false; });
-document.getElementById('btnInstalar').addEventListener('click', async () => { if (promptInstalar){ promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar = null; document.getElementById('instalar').hidden = true; } });
-function pedirNotif(){ if ('Notification' in window && Notification.permission === 'default' && oabs.length) document.getElementById('avisoNotif').hidden = false; }
-document.getElementById('btnNotif').addEventListener('click', async () => { try{ await Notification.requestPermission(); }catch(e){} document.getElementById('avisoNotif').hidden = true; });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-
-/* ---------- início ---------- */
-render(); pedirNotif();
-if (oabs.length) atualizar(true);
-setInterval(() => { if (store.get('auto', true) && document.visibilityState === 'visible') atualizar(true); }, 30*60*1000);
-document.addEventListener('visibilitychange', () => {
-  const u = store.get('ultima', null);
-  if (document.visibilityState === 'visible' && oabs.length && (!u || Date.now() - new Date(u) > 30*60*1000)) atualizar(true);
-});
-</script>
+<noscript><p style="padding:16px">O Radar precisa de JavaScript ligado.</p></noscript>
+<script src="prazos.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

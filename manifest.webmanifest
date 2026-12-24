@@ -1,16 +1,21 @@
 {
+  "id": "./",
   "name": "Radar de Intimações",
   "short_name": "Radar",
-  "description": "Publicações do DJEN pela sua OAB, com prazo provável e notificações.",
+  "description": "Publicações do DJEN pela sua OAB, com prazo provável e notificações. Grátis, sem cadastro, dados só no aparelho.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0f2341",
   "theme_color": "#0f2341",
   "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["productivity", "business"],
   "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
